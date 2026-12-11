@@ -50,6 +50,16 @@ str(B2.cleaned)
 str(P2.cleaned)
 str(SE2b)
 str(TEAM_DATA)
+
+TEAM_DATA$Age <- as.numeric(TEAM_DATA$Age)
+TEAM_DATA$ID <- as.character(TEAM_DATA$ID)
+class(TEAM_DATA$ID)
+A2.cleaned$ID <- as.character(A2.cleaned$ID)
+B2.cleaned$ID <- as.character(B2.cleaned$ID)
+P2.cleaned$ID <- as.character(P2.cleaned$ID)
+SE2b$ID <- as.character(SE2b$ID)
+
 ## Merged dataset
 
-Data <- merge(A2.cleaned, B2.cleaned, P2.cleaned, SE2b, TEAM_DATA)
+DATA <- rbind(A2.cleaned, B2.cleaned, P2.cleaned, TEAM_DATA, SE2b)
+head(DATA)
